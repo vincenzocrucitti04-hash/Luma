@@ -23,12 +23,14 @@ import gsap from "gsap";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import { get, set } from "idb-keyval";
 import rawCatalog from "./catalog.json";
+import archiveOrder from "./archive-order.json";
 import locations from "./locations.json";
 import Sheet from "./Sheet";
 const catalog = rawCatalog.map((p) => ({
   ...p,
   site: locations[p.locationId]?.parent ? locations[p.locationId].name : "",
 }));
+const archiveRank = new Map(archiveOrder.map((id, i) => [id, i]));
 const nav = ["Atlante", "Archivio", "Raccolte", "Il progetto"];
 const owner = process.env.NODE_ENV === "development";
 const coords = (x, y) => [(x - 6) * 7.5, ((47.5 - y) * 100) / 12.2];
@@ -399,6 +401,12 @@ export default function Home() {
             : p[k] === v),
       ),
   );
+  if (page === 1 && !group) {
+    results.sort((a, b) =>
+      (archiveRank.get(a.id) ?? archiveOrder.length) -
+      (archiveRank.get(b.id) ?? archiveOrder.length),
+    );
+  }
   const sequence = page === 0 ? selection : results;
   const current = sequence.find((p) => p.id === id);
   return (

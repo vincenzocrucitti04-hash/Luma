@@ -89,17 +89,12 @@ const photos = require("./app/catalog.json");
       );
       await checkRows();
       await page.getByLabel("Luoghi", { exact: true }).selectOption("Calabria");
-      assert.deepEqual(await page.locator(".photo-number").allTextContents(), [
-        "001",
-        "002",
-        "003",
-        "004",
-        "005",
-        "006",
-        "007",
-        "008",
-      ]);
-      assert.equal(await page.locator(".photos button").count(), 8);
+      const calabria = photos.filter((p) => p.place === "Calabria");
+      assert.deepEqual(
+        await page.locator(".photo-number").allTextContents(),
+        calabria.map((_, i) => String(i + 1).padStart(3, "0")),
+      );
+      assert.equal(await page.locator(".photos button").count(), calabria.length);
       await checkRows();
       await page.getByText("Azzera").click();
       for (const name of ["Micheletto", "Tropea", "Lipari", "Maradona"]) {

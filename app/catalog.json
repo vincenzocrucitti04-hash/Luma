@@ -35,18 +35,18 @@
   {
     "id": "luma-0003",
     "title": "La costa dipinta",
-    "place": "Taormina",
-    "region": "Sicilia",
+    "place": "Calabria",
+    "region": "Calabria",
     "theme": "Arte urbana",
     "year": null,
     "provisional": false,
     "hash": "daf537b52d77afbd46eca961c9659bf04546db01b25a86aa8606cca98ff08806",
     "width": 2560,
     "height": 1920,
-    "thumbnail": "/fotografie/taormina/luma-0003-thumb.webp",
-    "preview": "/fotografie/taormina/luma-0003-preview.webp",
-    "src": "/fotografie/taormina/luma-0003.webp",
-    "locationId": "taormina"
+    "thumbnail": "/fotografie/calabria/luma-0003-thumb.webp",
+    "preview": "/fotografie/calabria/luma-0003-preview.webp",
+    "src": "/fotografie/calabria/luma-0003.webp",
+    "locationId": "calabria"
   },
   {
     "id": "luma-0004",
@@ -148,7 +148,7 @@
   {
     "id": "luma-0010",
     "title": "Il ritmo degli archi",
-    "place": "Taormina",
+    "place": "Isole Eolie",
     "region": "Sicilia",
     "theme": "Architettura",
     "year": null,
@@ -156,10 +156,10 @@
     "hash": "a7a3e28222e66b935cf177aed3a93e3bfa3a400f5a802f95f9e4f76ea94873ec",
     "width": 2560,
     "height": 1920,
-    "thumbnail": "/fotografie/taormina/luma-0010-thumb.webp",
-    "preview": "/fotografie/taormina/luma-0010-preview.webp",
-    "src": "/fotografie/taormina/luma-0010.webp",
-    "locationId": "teatro"
+    "thumbnail": "/fotografie/isole-eolie/luma-0010-thumb.webp",
+    "preview": "/fotografie/isole-eolie/luma-0010-preview.webp",
+    "src": "/fotografie/isole-eolie/luma-0010.webp",
+    "locationId": "isole-eolie"
   },
   {
     "id": "luma-0011",
@@ -503,18 +503,18 @@
   {
     "id": "luma-0032",
     "title": "L’arco nella roccia",
-    "place": "Isole Eolie",
-    "region": "Sicilia",
+    "place": "Calabria",
+    "region": "Calabria",
     "theme": "Mare",
     "year": null,
     "provisional": true,
     "hash": "3296ca5863ce4ee863e552a707bbd795079ebc9f31df2ce2c7ebd30ed1d80534",
     "width": 1200,
     "height": 1600,
-    "thumbnail": "/fotografie/isole-eolie/luma-0032-thumb.webp",
-    "preview": "/fotografie/isole-eolie/luma-0032-preview.webp",
-    "src": "/fotografie/isole-eolie/luma-0032.webp",
-    "locationId": "isole-eolie"
+    "thumbnail": "/fotografie/calabria/luma-0032-thumb.webp",
+    "preview": "/fotografie/calabria/luma-0032-preview.webp",
+    "src": "/fotografie/calabria/luma-0032.webp",
+    "locationId": "calabria"
   },
   {
     "id": "luma-0034",

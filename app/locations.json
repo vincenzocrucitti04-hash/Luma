@@ -1,0 +1,104 @@
+{
+  "milano": {
+    "name": "Milano",
+    "lat": 45.46,
+    "lon": 9.19
+  },
+  "chinatown": {
+    "name": "Chinatown",
+    "lat": 45.48,
+    "lon": 9.18,
+    "parent": "milano"
+  },
+  "calabria": {
+    "name": "Calabria",
+    "lat": 38.6,
+    "lon": 15.9
+  },
+  "melito": {
+    "name": "Melito di Porto Salvo",
+    "lat": 37.92,
+    "lon": 15.78,
+    "parent": "calabria"
+  },
+  "taormina": {
+    "name": "Taormina",
+    "lat": 37.85,
+    "lon": 15.29
+  },
+  "teatro": {
+    "name": "Teatro Antico",
+    "lat": 37.85231,
+    "lon": 15.29238,
+    "parent": "taormina"
+  },
+  "isole-eolie": {
+    "name": "Isole Eolie",
+    "lat": 38.56,
+    "lon": 14.85
+  },
+  "lipari": {
+    "name": "Lipari",
+    "lat": 38.47,
+    "lon": 14.95,
+    "parent": "isole-eolie"
+  },
+  "micheletto": {
+    "name": "Spiaggia di Micheletto",
+    "lat": 38.68482,
+    "lon": 15.91985,
+    "parent": "calabria"
+  },
+  "arco": {
+    "name": "Arco della Pace",
+    "lat": 45.47506,
+    "lon": 9.17312,
+    "parent": "milano"
+  },
+  "bosco": {
+    "name": "Bosco Verticale",
+    "lat": 45.48583,
+    "lon": 9.19028,
+    "parent": "milano"
+  },
+  "duomo": {
+    "name": "Duomo",
+    "lat": 45.46373,
+    "lon": 9.19108,
+    "parent": "milano"
+  },
+  "galleria": {
+    "name": "Galleria Vittorio Emanuele II",
+    "lat": 45.465,
+    "lon": 9.19,
+    "parent": "milano"
+  },
+  "napoli": {
+    "name": "Napoli",
+    "lat": 40.85,
+    "lon": 14.27
+  },
+  "maradona": {
+    "name": "Stadio Maradona",
+    "lat": 40.828,
+    "lon": 14.193,
+    "parent": "napoli"
+  },
+  "tropea": {
+    "name": "Tropea",
+    "lat": 38.675,
+    "lon": 15.9,
+    "parent": "calabria"
+  },
+  "pent": {
+    "name": "Pentedattilo",
+    "lat": 37.95439,
+    "lon": 15.76102,
+    "parent": "calabria"
+  },
+  "bolzano": {
+    "name": "Bolzano",
+    "lat": 46.5,
+    "lon": 11.35
+  }
+}

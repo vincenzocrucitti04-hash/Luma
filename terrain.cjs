@@ -73,6 +73,7 @@ async function build() {
   await sharp(rgb, { raw: { width: W, height: H, channels: 4 } })
     .webp({ quality: 94 })
     .toFile("public/italia.webp");
+  await require("./scripts/map-sizes.cjs")();
   await sharp(d, { raw: { width: W, height: H, channels: 1 } })
     .resize(600)
     .png()

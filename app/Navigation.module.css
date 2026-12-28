@@ -1,0 +1,336 @@
+.bar,
+.top,
+.actions,
+.tabs,
+.finder form {
+  display: flex;
+  align-items: center;
+}
+.bar,
+.top {
+  justify-content: space-between;
+}
+.bar {
+  margin: 0 4%;
+  height: 90px;
+  padding-top: 16px;
+  position: relative;
+  z-index: 5;
+  animation: enter 0.6s ease-out;
+}
+.brand {
+  font: 36px/1 var(--serif);
+  letter-spacing: -2.2px;
+  gap: 9px;
+}
+.brand svg {
+  color: var(--red);
+  width: 40px;
+  transition: transform 0.5s ease;
+}
+.brand:hover svg {
+  transform: rotate(26deg);
+}
+.tabs,
+.actions button,
+.finder {
+  background: #fffcf5f5;
+  border: 1px solid #55462d24;
+  border-radius: 60px;
+  box-shadow:
+    0 4px 12px #503c180a,
+    0 1px 3px #503c1809;
+}
+.tabs {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px;
+  gap: 2px;
+  white-space: nowrap;
+}
+.tabs button {
+  isolation: isolate;
+  position: relative;
+  border-radius: 40px;
+  height: 44px;
+  padding: 0 clamp(14px, 1.55vw, 28px);
+  font-size: 14px;
+  transition:
+    background 0.18s,
+    color 0.24s,
+    scale 0.12s;
+}
+.tabs button:hover,
+.actions button:hover {
+  background: #ece7da;
+  color: inherit;
+}
+.tabs button[aria-current] {
+  color: #fffdf6;
+  background: transparent;
+}
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 30px;
+  background: #23221e;
+  z-index: -1;
+}
+.actions {
+  gap: 10px;
+}
+.actions button {
+  width: 48px;
+  height: 48px;
+}
+.bar button:active {
+  scale: 0.96;
+}
+.lines {
+  display: grid;
+  gap: 5px;
+  width: 20px;
+}
+.lines:before,
+.lines:after {
+  content: "";
+  height: 1.5px;
+  background: currentColor;
+}
+.bar button:focus-visible,
+.menu button:focus-visible,
+.finder button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+:global(body):has(.menu[open], .search[open]) {
+  overflow: hidden;
+}
+.menu,
+.search {
+  background: var(--paper);
+  color: #22211c;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 6% 5vh;
+  gap: 32px;
+  animation: reveal 0.32s cubic-bezier(0.22, 0.72, 0.24, 1);
+}
+.menu::backdrop {
+  background: transparent;
+}
+.menu .lines:before {
+  transform: translateY(3.25px) rotate(45deg);
+}
+.menu .lines:after {
+  transform: translateY(-3.25px) rotate(-45deg);
+}
+.menu nav {
+  border-top: 1px solid var(--line);
+}
+.menu nav button {
+  width: 100%;
+  font: clamp(38px, min(8vw, 10vh), 132px)/1.2 var(--serif);
+  letter-spacing: -0.06em;
+  gap: 4vw;
+  justify-content: flex-start;
+  padding: 1.6vh 0;
+  border-bottom: 1px solid var(--line);
+  animation: enter 0.4s ease-out backwards;
+  animation-delay: calc(0.12s + var(--order) * 55ms);
+}
+.menu nav svg {
+  margin-left: auto;
+  width: 0.65em;
+  height: 0.65em;
+  transition: transform 0.3s;
+}
+.menu nav button:hover svg {
+  transform: translate(5px, -5px);
+}
+.menu [aria-current] {
+  color: var(--red);
+}
+.menu em {
+  font-size: 30px;
+}
+.search {
+  background: transparent;
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 130ms ease,
+    transform 130ms ease,
+    display 130ms allow-discrete,
+    overlay 130ms allow-discrete;
+}
+.search[open] {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 155ms ease-out,
+    transform 200ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.search::backdrop {
+  background: #221d1226;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    display 150ms allow-discrete,
+    overlay 150ms allow-discrete;
+}
+.search[open]::backdrop {
+  opacity: 1;
+}
+@starting-style {
+  .search[open] {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  .search[open]::backdrop {
+    opacity: 0;
+  }
+}
+.finder {
+  margin: 24px auto;
+  width: min(610px, 92vw);
+  position: relative;
+  background: #fffcf5;
+}
+.bar:has(+ .search[open]) .tabs {
+  opacity: 0;
+}
+.tabs {
+  transition: opacity 120ms ease;
+}
+.finder form {
+  margin: 0;
+  height: 56px;
+  padding: 0 6px;
+}
+.finder button,
+.top button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.finder input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 16px;
+}
+.finder:focus-within {
+  border-color: var(--red);
+}
+.results {
+  animation: enter 150ms ease-out;
+  position: absolute;
+  top: calc(100% + 10px);
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: 0 12px 30px #331e0915;
+}
+.results button {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 -10px;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 850px) {
+  .bar {
+    margin: 0 16px;
+    height: 70px;
+    padding: 12px 12px 0 18px;
+  }
+  .bar:before {
+    content: "";
+    position: absolute;
+    inset: 12px 0 0;
+    z-index: -1;
+    border: 1px solid #55462d24;
+    border-radius: 40px;
+    background: #fffcf5;
+    box-shadow: 0 4px 12px #503c180d;
+  }
+  .bar:has(+ .search[open]) {
+    opacity: 0;
+  }
+  .bar {
+    transition: opacity 120ms ease;
+  }
+  .tabs {
+    display: none;
+  }
+  .brand {
+    font-size: 29px;
+    gap: 6px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .actions {
+    gap: 0;
+  }
+  .actions button {
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .finder {
+    margin: 12px 16px;
+    width: auto;
+  }
+  .finder input {
+    font-size: 16px;
+  }
+  .menu[open] {
+    padding-top: max(18px, env(safe-area-inset-top));
+  }
+  .menu nav button {
+    font-size: min(12vw, 10vh);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search,
+  .search[open],
+  .search::backdrop {
+    transition: none;
+  }
+  .bar,
+  .menu[open],
+  .menu nav button,
+  .results {
+    animation: none;
+  }
+}

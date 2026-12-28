@@ -131,11 +131,12 @@ em {
   pointer-events: none;
   will-change: transform;
 }
-.land::before {
-  content: "";
+.land .map-shadow {
   position: absolute;
-  inset: -4.09836% -5%;
-  background: url(/shadow.webp) center / 100% 100% no-repeat;
+  top: -4.09836%;
+  left: -5%;
+  width: 110%;
+  height: 108.19672%;
   z-index: -1;
   pointer-events: none;
 }

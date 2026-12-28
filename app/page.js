@@ -169,6 +169,19 @@ function Atlas({ photos, browse, open, active, reset }) {
         <div className="land">
           <img
             src="/italia.webp"
+            srcSet="/italia-400.webp 400w, /italia-700.webp 700w, /italia-1000.webp 1000w, /italia-1400.webp 1400w, /italia.webp 2000w"
+            sizes={zoom > 1 ? "2000px" : "(max-width: 850px) and (max-height: 760px) min(74vw, 275px), (max-width: 850px) min(76vw, 38svh), min(48vw, 69vh)"}
+            width={2000}
+            height={2440}
+            alt=""
+            draggable={false}
+            fetchPriority="high"
+          />
+          <img
+            className="map-shadow"
+            src="/shadow.webp"
+            width={880}
+            height={1056}
             alt=""
             draggable={false}
             fetchPriority="high"
